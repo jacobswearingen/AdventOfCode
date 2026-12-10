@@ -25,25 +25,20 @@
           (cond 
             [(not (hash-table-ref grid (cons x y))) 
              (inner (+ 1 x) 1 squares)]
-            [(and (hash-table-exists? grid (cons x y))
-                  (hash-table-exists? grid (cons (+ offset x) y))
+            [(and (hash-table-exists? grid (cons (+ offset x) y))
                   (hash-table-exists? grid (cons x (+ offset y)))
                   (hash-table-exists? grid (cons (+ offset x) (+ offset y)))
-                  (hash-table-ref grid (cons x y))
                   (hash-table-ref grid (cons (+ offset x) y))
                   (hash-table-ref grid (cons x (+ offset y)))
                   (hash-table-ref grid (cons (+ offset x) (+ offset y)))) 
              (begin 
                ;(print "square offset:" offset " x:" x " y:" y)
                (inner x (+ 1 offset) (+ 1 squares)))]
-            [(and (hash-table-exists? grid (cons x y))
-                  (hash-table-exists? grid (cons (+ offset x) y))
+            [(and (hash-table-exists? grid (cons (+ offset x) y))
                   (hash-table-exists? grid (cons x (+ offset y)))
                   (hash-table-exists? grid (cons (+ offset x) (+ offset y))))
              (inner x (+ 1 offset) squares)]
-            [(hash-table-exists? grid (cons x y)) 
-             (inner (+ 1 x) 1 squares)])
-            ;[else (outer (+ 1 y) squares)])
+            [else (inner (+ 1 x) 1 squares)])
           (outer (+ 1 y) squares)))
       total-squares)))
 
