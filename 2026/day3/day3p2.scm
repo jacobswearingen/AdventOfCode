@@ -10,10 +10,9 @@
 			(if (not (eof-object? line))
 				(let inner ((x 0) (inner-trees '()) (ll (string->list line)))
 					(if (pair? ll)
-						(begin
-							(if (char=? (car ll) #\#)
-								(inner (+ 1 x) (cons (cons x y) inner-trees) (cdr ll))
-								(inner (+ 1 x) inner-trees (cdr ll))))
+						(if (char=? (car ll) #\#)
+							(inner (+ 1 x) (cons (cons x y) inner-trees) (cdr ll))
+							(inner (+ 1 x) inner-trees (cdr ll)))
 						(outer (+ 1 y) (append inner-trees trees))))
 				(reverse trees)))))
 
